@@ -22,6 +22,8 @@
 
 extern int ol_gles_mode;
 extern int ol_glcheck;
+extern volatile int32_t ol_touch_dx;
+extern volatile int32_t ol_touch_dy;
 
 JNIEXPORT void JNICALL
 Java_ch_plum_outlast_OutlastActivity_nativeInjectKey(JNIEnv *env, jclass cls, jint scancode, jboolean down)
@@ -40,6 +42,8 @@ JNIEXPORT void JNICALL
 Java_ch_plum_outlast_OutlastActivity_nativeInjectMouseRel(JNIEnv *env, jclass cls, jint dx, jint dy)
 {
     (void)env; (void)cls;
+    __atomic_fetch_add(&ol_touch_dx, (int32_t)dx, __ATOMIC_RELAXED);
+    __atomic_fetch_add(&ol_touch_dy, (int32_t)dy, __ATOMIC_RELAXED);
     SDL_Event ev;
     memset(&ev, 0, sizeof ev);
     ev.type = SDL_MOUSEMOTION;

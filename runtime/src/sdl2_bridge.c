@@ -455,7 +455,20 @@ static void imp_SDL_PeepEvents(SeCpu *c)              { RET(SDL_PeepEvents((SDL_
 static void imp_SDL_EventState(SeCpu *c)              { RET(SDL_EventState(AU(0), AI(1))); }
 static void imp_SDL_ShowCursor(SeCpu *c)              { RET(SDL_ShowCursor(AI(0))); }
 static void imp_SDL_SetRelativeMouseMode(SeCpu *c)    { RET(SDL_SetRelativeMouseMode((SDL_bool)AI(0))); }
-static void imp_SDL_GetRelativeMouseState(SeCpu *c)   { RET(SDL_GetRelativeMouseState((int *)AP(0), (int *)AP(1))); }
+volatile int32_t ol_touch_dx = 0;
+volatile int32_t ol_touch_dy = 0;
+
+static void imp_SDL_GetRelativeMouseState(SeCpu *c)
+{
+    int *px = (int *)AP(0), *py = (int *)AP(1);
+    int x = 0, y = 0;
+    Uint32 m = SDL_GetRelativeMouseState(&x, &y);
+    x += __atomic_exchange_n(&ol_touch_dx, 0, __ATOMIC_ACQ_REL);
+    y += __atomic_exchange_n(&ol_touch_dy, 0, __ATOMIC_ACQ_REL);
+    if (px) *px = x;
+    if (py) *py = y;
+    RET(m);
+}
 static void imp_SDL_GetClipboardText(SeCpu *c)        { RET((uint64_t)(uintptr_t)SDL_GetClipboardText()); }
 static void imp_SDL_SetClipboardText(SeCpu *c)        { RET(SDL_SetClipboardText(AS(0))); }
 
@@ -465,7 +478,18 @@ static void imp_SDL_GameControllerOpen(SeCpu *c)      { RET((uint64_t)(uintptr_t
 static void imp_SDL_GameControllerClose(SeCpu *c)     { SDL_GameControllerClose((SDL_GameController *)AP(0)); RETV(); }
 static void imp_SDL_GameControllerEventState(SeCpu *c){ RET(SDL_GameControllerEventState(AI(0))); }
 static void imp_SDL_GameControllerGetAttached(SeCpu *c){ RET(SDL_GameControllerGetAttached((SDL_GameController *)AP(0))); }
-static void imp_SDL_GameControllerGetAxis(SeCpu *c)   { RET((int64_t)SDL_GameControllerGetAxis((SDL_GameController *)AP(0), (SDL_GameControllerAxis)AI(1))); }
+static void imp_SDL_GameControllerGetAxis(SeCpu *c)
+{
+    SDL_GameControllerAxis axis = (SDL_GameControllerAxis)AI(1);
+    int32_t v = (int32_t)SDL_GameControllerGetAxis((SDL_GameController *)AP(0), axis);
+    /* Outlast's Linux FSDLViewport multiplies RIGHTY by -1/32768 AND DefaultInput.ini binds
+     * LookYCommand with Speed=-12.0 (opposite sign to negated MouseY), inverting vertical look.
+     * Negate RIGHTY here so pushing the right stick UP looks UP and DOWN looks DOWN. */
+    if (axis == SDL_CONTROLLER_AXIS_RIGHTY) {
+        v = (v == -32768) ? 32767 : -v;
+    }
+    RET((int64_t)v);
+}
 static void imp_SDL_GameControllerGetButton(SeCpu *c) { RET(SDL_GameControllerGetButton((SDL_GameController *)AP(0), (SDL_GameControllerButton)AI(1))); }
 static void imp_SDL_GameControllerGetJoystick(SeCpu *c){ RET((uint64_t)(uintptr_t)SDL_GameControllerGetJoystick((SDL_GameController *)AP(0))); }
 
