@@ -1,0 +1,20 @@
+# Build & local outputs
+build/
+out/
+work/
+jit/target/
+third_party/
+android/app/build/
+android/.gradle/
+android/local.properties
+android/app/src/main/jniLibs/
+*.apk
+*.so
+*.a
+*.o
+*.log
+*.ppm
+*.png
+*.jpg
+!docs/images/**
+!android/app/src/main/res/mipmap-*/ic_launcher.png

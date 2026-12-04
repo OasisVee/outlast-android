@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Outlast</string>
+    <string name="launcher_subtitle">Clean-Room Lazy JIT für Android (v%1$s)</string>
+    <string name="status_ready">Spieldaten bereit (%1$s).</string>
+    <string name="status_missing">Spieldaten fehlen. Wähle deinen Linux-Outlast-Ordner (enthält Binaries/Linux/OLGame.x86_64, Engine/, OLGame/).</string>
+    <string name="btn_play">Spielen</string>
+    <string name="btn_import">Spieldaten importieren</string>
+    <string name="btn_cancel">Abbrechen</string>
+    <string name="section_graphics">Render-Auflösung</string>
+    <string name="res_perf">Leistung (1280×720 – flüssig auf Handhelds &amp; Mittelklasse)</string>
+    <string name="res_std">Standard (1600×900 – guter Mix aus Schärfe &amp; Tempo)</string>
+    <string name="res_high">Hoch (1920×1080 – am schärfsten, für Flaggschiff-GPUs)</string>
+    <string name="section_options">Optionen</string>
+    <string name="opt_skip_movies">Intro-Videos überspringen (-nostartupmovies)</string>
+    <string name="opt_touch_controls">Touch-Steuerung auf dem Bildschirm anzeigen</string>
+    <string name="hint_path">Spieldaten-Ordner: %1$s</string>
+    <string name="hint_controls">Unterstützt USB-, Bluetooth- und eingebaute Gamepads nativ über SDL2 GameController sowie optionale Touch-Steuerung.</string>
+
+    <string name="import_scanning">Ordner wird durchsucht…</string>
+    <string name="import_progress">Kopiere %1$s (%2$d%% · %3$.1f MB/s)</string>
+    <string name="import_err_missing">In diesem Ordner fehlen Binaries/Linux/OLGame.x86_64, Engine/ und/oder OLGame/. Bitte wähle deinen Linux-Outlast-Ordner.</string>
+    <string name="import_err_not_elf">OLGame.x86_64 ist keine gültige Linux-x86-64-ELF64-Datei.</string>
+    <string name="import_err_space">Zu wenig freier Speicher: %1$.1f GB nötig, %2$.1f GB frei.</string>
+    <string name="import_cancelled">Import abgebrochen.</string>
+    <string name="import_done">Import fertig: %1$.2f GB kopiert.</string>
+    <string name="import_failed">Import fehlgeschlagen: %1$s</string>
+
+    <string name="touch_cam">KAM</string>
+    <string name="touch_nv">NS</string>
+    <string name="touch_use">BEN</string>
+    <string name="touch_run">RENN</string>
+    <string name="touch_crouch">DUCK</string>
+    <string name="touch_jump">SPR</string>
+    <string name="touch_bat">BAT</string>
+    <string name="touch_menu">MENÜ</string>
+</resources>
