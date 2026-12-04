@@ -8,6 +8,8 @@ import android.os.Bundle;
 import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.InputDevice;
+import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -44,6 +46,9 @@ public class OutlastActivity extends SDLActivity {
     private int renderH = 720;
     private boolean skipMovies = false;
     private boolean showTouch = true;
+    private boolean touchOverlayVisible = false;
+    private RelativeLayout touchOverlayRoot;
+    private View stickKnob;
 
     private final boolean[] stickKeys = new boolean[4]; // W, A, S, D
 
@@ -100,6 +105,10 @@ public class OutlastActivity extends SDLActivity {
     private void installTouchOverlay() {
         if (mLayout == null) return;
 
+        touchOverlayRoot = new RelativeLayout(this);
+        RelativeLayout.LayoutParams rootLp = new RelativeLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+
         // Right-side look pad (behind action buttons)
         View lookPad = new View(this);
         RelativeLayout.LayoutParams lookLp = new RelativeLayout.LayoutParams(
@@ -139,7 +148,7 @@ public class OutlastActivity extends SDLActivity {
                 return false;
             }
         });
-        mLayout.addView(lookPad, lookLp);
+        touchOverlayRoot.addView(lookPad, lookLp);
 
         // Left virtual thumbstick -> WASD
         int padSz = dp(136);
@@ -151,6 +160,7 @@ public class OutlastActivity extends SDLActivity {
         stick.setBackground(ring);
 
         final View knob = new View(this);
+        stickKnob = knob;
         int knobSz = dp(48);
         GradientDrawable kd = new GradientDrawable();
         kd.setShape(GradientDrawable.OVAL);
@@ -183,7 +193,7 @@ public class OutlastActivity extends SDLActivity {
         slp.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM);
         slp.leftMargin = dp(24);
         slp.bottomMargin = dp(24);
-        mLayout.addView(stick, slp);
+        touchOverlayRoot.addView(stick, slp);
 
         // Top-right MENU / BAT / NV row
         LinearLayout topRow = new LinearLayout(this);
@@ -198,7 +208,7 @@ public class OutlastActivity extends SDLActivity {
         tlp.addRule(RelativeLayout.ALIGN_PARENT_TOP);
         tlp.topMargin = dp(12);
         tlp.rightMargin = dp(12);
-        mLayout.addView(topRow, tlp);
+        touchOverlayRoot.addView(topRow, tlp);
 
         // Bottom-right FPS action cluster: RUN, CR, USE, JMP
         LinearLayout botCol = new LinearLayout(this);
@@ -220,7 +230,87 @@ public class OutlastActivity extends SDLActivity {
         blp.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM);
         blp.rightMargin = dp(16);
         blp.bottomMargin = dp(18);
-        mLayout.addView(botCol, blp);
+        touchOverlayRoot.addView(botCol, blp);
+
+        mLayout.addView(touchOverlayRoot, rootLp);
+        touchOverlayVisible = true;
+    }
+
+    private void setTouchOverlayVisible(boolean visible) {
+        if (!showTouch || touchOverlayRoot == null || touchOverlayVisible == visible) return;
+        touchOverlayVisible = visible;
+        if (!visible) {
+            updateStick(0f, 0f);
+            if (stickKnob != null) {
+                stickKnob.setTranslationX(0f);
+                stickKnob.setTranslationY(0f);
+            }
+            touchOverlayRoot.animate().cancel();
+            touchOverlayRoot.setVisibility(View.GONE);
+            touchOverlayRoot.setAlpha(0f);
+        } else {
+            touchOverlayRoot.setVisibility(View.VISIBLE);
+            touchOverlayRoot.animate().cancel();
+            touchOverlayRoot.animate().alpha(1f).setDuration(150).start();
+        }
+    }
+
+    private static boolean isControllerKeyEvent(KeyEvent ev) {
+        int kc = ev.getKeyCode();
+        if (kc == KeyEvent.KEYCODE_VOLUME_UP || kc == KeyEvent.KEYCODE_VOLUME_DOWN
+                || kc == KeyEvent.KEYCODE_VOLUME_MUTE || kc == KeyEvent.KEYCODE_POWER) {
+            return false;
+        }
+        if (KeyEvent.isGamepadButton(kc)) return true;
+        int src = ev.getSource();
+        if ((src & (InputDevice.SOURCE_GAMEPAD | InputDevice.SOURCE_JOYSTICK)) != 0) return true;
+        if ((src & InputDevice.SOURCE_DPAD) != 0
+                && (kc == KeyEvent.KEYCODE_DPAD_UP || kc == KeyEvent.KEYCODE_DPAD_DOWN
+                || kc == KeyEvent.KEYCODE_DPAD_LEFT || kc == KeyEvent.KEYCODE_DPAD_RIGHT
+                || kc == KeyEvent.KEYCODE_DPAD_CENTER)) {
+            return true;
+        }
+        return false;
+    }
+
+    private static boolean hasActiveJoystickAxis(MotionEvent ev) {
+        final float dz = 0.25f;
+        return Math.abs(ev.getAxisValue(MotionEvent.AXIS_X)) > dz
+                || Math.abs(ev.getAxisValue(MotionEvent.AXIS_Y)) > dz
+                || Math.abs(ev.getAxisValue(MotionEvent.AXIS_Z)) > dz
+                || Math.abs(ev.getAxisValue(MotionEvent.AXIS_RZ)) > dz
+                || Math.abs(ev.getAxisValue(MotionEvent.AXIS_LTRIGGER)) > dz
+                || Math.abs(ev.getAxisValue(MotionEvent.AXIS_RTRIGGER)) > dz
+                || Math.abs(ev.getAxisValue(MotionEvent.AXIS_BRAKE)) > dz
+                || Math.abs(ev.getAxisValue(MotionEvent.AXIS_GAS)) > dz
+                || Math.abs(ev.getAxisValue(MotionEvent.AXIS_HAT_X)) > dz
+                || Math.abs(ev.getAxisValue(MotionEvent.AXIS_HAT_Y)) > dz;
+    }
+
+    @Override public boolean dispatchKeyEvent(KeyEvent event) {
+        if (touchOverlayVisible && isControllerKeyEvent(event)) {
+            setTouchOverlayVisible(false);
+        }
+        return super.dispatchKeyEvent(event);
+    }
+
+    @Override public boolean dispatchGenericMotionEvent(MotionEvent event) {
+        if (touchOverlayVisible
+                && (event.getSource() & InputDevice.SOURCE_JOYSTICK) != 0
+                && event.getAction() == MotionEvent.ACTION_MOVE
+                && hasActiveJoystickAxis(event)) {
+            setTouchOverlayVisible(false);
+        }
+        return super.dispatchGenericMotionEvent(event);
+    }
+
+    @Override public boolean dispatchTouchEvent(MotionEvent ev) {
+        if (showTouch && !touchOverlayVisible
+                && ev.getActionMasked() == MotionEvent.ACTION_DOWN
+                && (ev.getSource() & InputDevice.SOURCE_TOUCHSCREEN) != 0) {
+            setTouchOverlayVisible(true);
+        }
+        return super.dispatchTouchEvent(ev);
     }
 
     private void updateStick(float nx, float ny) {
