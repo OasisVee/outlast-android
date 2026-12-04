@@ -13,8 +13,8 @@ Clean-room Android ARM64 (`arm64-v8a`) runtime and launcher for the Linux x86-64
   - Zero-copy hardware `GL_TEXTURE_SWIZZLE_R/B` for `GL_BGRA` 2D/3D textures & Color Grading LUTs, `GL_RG8_SNORM` normal-map handling, MRT slot remapping, and O(1) VAO shadow-state guarding for Adreno GPUs.
 - **Native Audio, Gamepad & Touch Controls**:
   - Wwise audio callback bridge over SDL2 OpenSL ES (48 kHz 5.1/stereo).
-  - Native USB, Bluetooth, and built-in handheld gamepads via SDL2 `GameController`.
-  - Optional translucent FPS touch overlay (left virtual stick, right-half drag look, Use/Jump/Crouch/Sprint/Camcorder/Night Vision/Battery/Pause).
+  - Native USB, Bluetooth, and built-in handheld gamepads via SDL2 `GameController` (with corrected non-inverted vertical right-stick look).
+  - Optional translucent FPS touch overlay (left virtual stick, right-half drag look, Use/Jump/Crouch/Sprint/Camcorder/Night Vision/Battery/Pause) that automatically hides when gamepad input is detected and reappears on touch.
 - **Localized Launcher & SAF Importer (`android/`)**:
   - Automatic English (`res/values/strings.xml`) and German (`res/values-de/strings.xml`) UI, importer progress, and error dialogs following the Android system language.
   - Resolution presets (`1280×720`, `1600×900`, `1920×1080`), skip-startup-movies option, and touch-overlay toggle.
