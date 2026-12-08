@@ -1,0 +1,8 @@
+{
+  "name": "Outlast",
+  "description": "Clean-room Android launcher, SAF game-data importer, and camcorder touch/gamepad runtime console for Windows x64 Outlast.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

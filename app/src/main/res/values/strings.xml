@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Outlast</string>
+    <string name="launcher_subtitle">Clean-Room Lazy JIT for Android (v%1$s)</string>
+    <string name="status_ready">Game data ready (%1$s)</string>
+    <string name="status_missing">Game data missing. Select your Windows Outlast installation folder (contains Binaries/Win64/OLGame.exe, Engine/, OLGame/).</string>
+    <string name="btn_play">Play</string>
+    <string name="btn_import">Import Game Data</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_preview_controls">Inspect Session</string>
+    <string name="section_graphics">Render Resolution</string>
+    <string name="res_perf_title">Performance (1280×720)</string>
+    <string name="res_perf_desc">Smooth on handhelds &amp; mid-range devices</string>
+    <string name="res_std_title">Standard (1600×900)</string>
+    <string name="res_std_desc">Balanced sharpness &amp; frame pacing</string>
+    <string name="res_high_title">High (1920×1080)</string>
+    <string name="res_high_desc">Sharpest output, requires flagship GPU</string>
+    <string name="section_options">Launch Options</string>
+    <string name="opt_skip_movies">Skip intro movies (-nostartupmovies)</string>
+    <string name="opt_touch_controls">Show on-screen touch controls</string>
+    <string name="section_paths">Storage &amp; Input</string>
+    <string name="hint_path">Game data folder: %1$s</string>
+    <string name="hint_user_path">User &amp; JIT cache folder: %1$s</string>
+    <string name="hint_controls">Supports USB, Bluetooth, and built-in gamepads natively via GameController, plus optional touch overlay.</string>
+    <string name="banner_content_desc">Night-vision view of Mount Massive Asylum gate</string>
+    <string name="badge_byog">BYOG · ZERO ASSETS BUNDLED</string>
+    <string name="badge_ready">DATA VERIFIED</string>
+    <string name="badge_missing">DATA REQUIRED</string>
+
+    <string name="import_scanning">Scanning folder…</string>
+    <string name="import_progress">Copying %1$s (%2$d%% · %3$.1f MB/s)</string>
+    <string name="import_err_missing">Could not find Binaries/Win64/OLGame.exe, Engine/, and OLGame/ in the selected folder. Please select your Windows Outlast folder.</string>
+    <string name="import_err_not_pe">OLGame.exe is not a valid Windows x64 (PE32+) executable.</string>
+    <string name="import_err_space">Not enough free storage: %1$.1f GB needed, %2$.1f GB available.</string>
+    <string name="import_cancelled">Import cancelled.</string>
+    <string name="import_done">Import complete: %1$.2f GB copied.</string>
+    <string name="import_failed">Import failed: %1$s</string>
+
+    <string name="touch_cam">CAM</string>
+    <string name="touch_nv">NV</string>
+    <string name="touch_use">USE</string>
+    <string name="touch_run">RUN</string>
+    <string name="touch_crouch">CR</string>
+    <string name="touch_jump">JMP</string>
+    <string name="touch_bat">BAT</string>
+    <string name="touch_menu">MENU</string>
+
+    <string name="session_rec">REC</string>
+    <string name="session_nv_on">IR NIGHT VISION: ON</string>
+    <string name="session_nv_off">IR NIGHT VISION: OFF</string>
+    <string name="session_gamepad_active">GAMEPAD DETECTED · TOUCH OVERLAY AUTO-HIDDEN</string>
+    <string name="session_touch_active">TOUCH OVERLAY ACTIVE · DRAG RIGHT TO LOOK</string>
+    <string name="session_native_missing_title">Native Runtime Libraries Not Bundled</string>
+    <string name="session_native_missing_body">This Compose build does not include the native ARM64 Cranelift JIT (libmain.so / libSDL2.so). You can inspect the launch arguments, verify PE32+ metadata, and test the camcorder touch/gamepad overlay below.</string>
+    <string name="session_pe_verified">PE32+ x64 verified · Entry 0x%1$s · %2$d sections</string>
+    <string name="session_pe_absent">No OLGame.exe binary imported yet</string>
+    <string name="session_menu_title">Session Controls</string>
+    <string name="session_resume">Resume</string>
+    <string name="session_exit">Exit to Launcher</string>
+    <string name="session_input_log">Last input: %1$s</string>
+    <string name="session_args_label">Runtime Arguments</string>
+    <string name="session_back_desc">Return to launcher</string>
+</resources>

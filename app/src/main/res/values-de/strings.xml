@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Outlast</string>
+    <string name="launcher_subtitle">Clean-Room Lazy JIT für Android (v%1$s)</string>
+    <string name="status_ready">Spieldaten bereit (%1$s)</string>
+    <string name="status_missing">Spieldaten fehlen. Wähle deinen Windows-Outlast-Ordner (enthält Binaries/Win64/OLGame.exe, Engine/, OLGame/).</string>
+    <string name="btn_play">Spielen</string>
+    <string name="btn_import">Spieldaten importieren</string>
+    <string name="btn_cancel">Abbrechen</string>
+    <string name="btn_preview_controls">Sitzung prüfen</string>
+    <string name="section_graphics">Render-Auflösung</string>
+    <string name="res_perf_title">Leistung (1280×720)</string>
+    <string name="res_perf_desc">Flüssig auf Handhelds &amp; Mittelklasse-Geräten</string>
+    <string name="res_std_title">Standard (1600×900)</string>
+    <string name="res_std_desc">Ausgewogene Schärfe &amp; Bildrate</string>
+    <string name="res_high_title">Hoch (1920×1080)</string>
+    <string name="res_high_desc">Maximale Schärfe, erfordert Flaggschiff-GPU</string>
+    <string name="section_options">Start-Optionen</string>
+    <string name="opt_skip_movies">Intro-Videos überspringen (-nostartupmovies)</string>
+    <string name="opt_touch_controls">Touch-Steuerung auf dem Bildschirm anzeigen</string>
+    <string name="section_paths">Speicher &amp; Steuerung</string>
+    <string name="hint_path">Spieldaten-Ordner: %1$s</string>
+    <string name="hint_user_path">Benutzer- &amp; JIT-Cache-Ordner: %1$s</string>
+    <string name="hint_controls">Unterstützt USB-, Bluetooth- und eingebaute Gamepads nativ sowie optionale Touch-Steuerung.</string>
+    <string name="banner_content_desc">Nachtsicht-Ansicht des Tores von Mount Massive Asylum</string>
+    <string name="badge_byog">BYOG · KEINE SPIELDATEN ENTHALTEN</string>
+    <string name="badge_ready">DATEN GEPRÜFT</string>
+    <string name="badge_missing">DATEN FEHLEN</string>
+
+    <string name="import_scanning">Ordner wird durchsucht…</string>
+    <string name="import_progress">Kopiere %1$s (%2$d%% · %3$.1f MB/s)</string>
+    <string name="import_err_missing">In diesem Ordner fehlen Binaries/Win64/OLGame.exe, Engine/ und/oder OLGame/. Bitte wähle deinen Windows-Outlast-Ordner.</string>
+    <string name="import_err_not_pe">OLGame.exe ist keine gültige Windows-x64-PE32+-Datei.</string>
+    <string name="import_err_space">Zu wenig freier Speicher: %1$.1f GB nötig, %2$.1f GB frei.</string>
+    <string name="import_cancelled">Import abgebrochen.</string>
+    <string name="import_done">Import fertig: %1$.2f GB kopiert.</string>
+    <string name="import_failed">Import fehlgeschlagen: %1$s</string>
+
+    <string name="touch_cam">KAM</string>
+    <string name="touch_nv">NS</string>
+    <string name="touch_use">BEN</string>
+    <string name="touch_run">RENN</string>
+    <string name="touch_crouch">DUCK</string>
+    <string name="touch_jump">SPR</string>
+    <string name="touch_bat">BAT</string>
+    <string name="touch_menu">MENÜ</string>
+
+    <string name="session_rec">AUFN</string>
+    <string name="session_nv_on">IR-NACHTSICHT: AN</string>
+    <string name="session_nv_off">IR-NACHTSICHT: AUS</string>
+    <string name="session_gamepad_active">GAMEPAD ERKANNT · TOUCH-OVERLAY AUSGEBLENDET</string>
+    <string name="session_touch_active">TOUCH-OVERLAY AKTIV · RECHTS ZIEHEN ZUM UMSCHAUEN</string>
+    <string name="session_native_missing_title">Native Laufzeitbibliotheken nicht gebündelt</string>
+    <string name="session_native_missing_body">Dieser Compose-Build enthält keine nativen ARM64-JIT-Bibliotheken (libmain.so / libSDL2.so). Du kannst Startargumente und PE32+-Metadaten prüfen sowie das Camcorder-Touch-/Gamepad-Overlay testen.</string>
+    <string name="session_pe_verified">PE32+ x64 geprüft · Einstieg 0x%1$s · %2$d Sektionen</string>
+    <string name="session_pe_absent">Noch keine OLGame.exe importiert</string>
+    <string name="session_menu_title">Sitzungs-Steuerung</string>
+    <string name="session_resume">Fortsetzen</string>
+    <string name="session_exit">Zurück zum Launcher</string>
+    <string name="session_input_log">Letzte Eingabe: %1$s</string>
+    <string name="session_args_label">Laufzeit-Argumente</string>
+    <string name="session_back_desc">Zurück zum Launcher</string>
+</resources>
